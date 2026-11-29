@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineHub — Movie Streaming &amp; Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       TOP NAVIGATION BAR
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <button type="button" class="brand" id="brandBtn" aria-label="CineHub Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <circle cx="12" cy="7.2" r="1.5" fill="currentColor"></circle>
+            <circle cx="16.5" cy="10.5" r="1.5" fill="currentColor"></circle>
+            <circle cx="14.8" cy="15.8" r="1.5" fill="currentColor"></circle>
+            <circle cx="9.2" cy="15.8" r="1.5" fill="currentColor"></circle>
+            <circle cx="7.5" cy="10.5" r="1.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">CINE<span>HUB</span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-view="featured">Featured</button>
+        <button type="button" class="nav-link" data-view="discover">Discover</button>
+        <button type="button" class="nav-link" data-view="detail">Movie Hub</button>
+        <button type="button" class="nav-link" data-view="watchlist">
+          Watchlist
+          <span class="nav-badge" id="watchlistBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="quickSearchBtn" aria-label="Search movies" title="Search movies">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+
+        <div class="notif-wrap">
+          <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications" title="New releases">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-dot" id="notifDot">2</span>
+          </button>
+          <div class="notif-popover hidden" id="notifPopover" role="region" aria-label="Notifications">
+            <div class="notif-header">
+              <span>New Releases</span>
+              <button type="button" class="text-btn" id="markReadBtn">Mark read</button>
+            </div>
+            <div class="notif-list">
+              <button type="button" class="notif-item" data-open-movie="crimson-mandala">
+                <strong>Crimson Mandala — Season 1</strong>
+                <span>Now streaming in 4K HDR</span>
+              </button>
+              <button type="button" class="notif-item" data-open-movie="neon-metropolis">
+                <strong>Neon Metropolis</strong>
+                <span>Official trailer &amp; scenes added</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-controls" id="authControls">
+          <button type="button" class="btn-login" id="openLoginBtn">Login</button>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- =========================================================
+         VIEW 1: FEATURED SHOWCASE (CineLand-Inspired Hero + Switcher)
+         ========================================================= -->
+    <section class="view active" id="view-featured" aria-label="Featured Showcase">
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-vignette"></div>
+
+        <div class="hero-content">
+          <div class="hero-tag" id="heroTag">FEATURED SERIES</div>
+          <h1 class="hero-title" id="heroTitle">CRIMSON MANDALA</h1>
+          <div class="hero-subtitle" id="heroSubtitle">Season 1</div>
+
+          <div class="hero-rating-row">
+            <div class="stars" id="heroStars" aria-label="Star rating"></div>
+            <span class="hero-score" id="heroScore">8.4 / 10</span>
+          </div>
+
+          <div class="hero-genres" id="heroGenres">Crime &nbsp;|&nbsp; Drama &nbsp;|&nbsp; Mystery</div>
+
+          <p class="hero-desc" id="heroDesc"></p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-emerald" id="heroWatchBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+              Watch Now
+            </button>
+            <button type="button" class="btn-outline" id="heroTrailerBtn">Trailer</button>
+            <button type="button" class="btn-ghost" id="heroDetailsBtn">Full Details</button>
+            <button type="button" class="btn-ghost" id="heroWatchlistBtn">+ Watchlist</button>
+          </div>
+        </div>
+
+        <!-- Bottom Selectable Poster Rail -->
+        <div class="hero-rail-wrap">
+          <div class="hero-rail-header">
+            <span>Select a title to preview</span>
+            <span class="hero-rail-hint">Click any poster</span>
+          </div>
+          <div class="hero-poster-rail" id="heroPosterRail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: DISCOVER MOVIES (Cinemapp-Inspired Search & Grids)
+         ========================================================= -->
+    <section class="view" id="view-discover" aria-label="Discover Movies">
+      <div class="container discover-wrap">
+        <div class="discover-top">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" class="search-icon">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input
+              type="text"
+              id="discoverSearchInput"
+              placeholder="Search for movies, genres, directors, or cast..."
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear hidden" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+          </div>
+
+          <div class="genre-pills" id="genrePills" role="tablist" aria-label="Filter by genre"></div>
+        </div>
+
+        <div class="discover-header">
+          <h2>Discover Movies</h2>
+          <span class="result-count" id="discoverCount">6 titles</span>
+        </div>
+
+        <!-- Popular Now Row -->
+        <div class="catalog-section" id="popularSection">
+          <h3 class="section-heading">Popular Now</h3>
+          <div class="poster-grid" id="popularGrid"></div>
+        </div>
+
+        <!-- Now Playing Row -->
+        <div class="catalog-section" id="nowPlayingSection">
+          <h3 class="section-heading">Now Playing</h3>
+          <div class="poster-grid" id="nowPlayingGrid"></div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="discoverEmpty">
+          <p>No movies matched your search.</p>
+          <button type="button" class="btn-crimson" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: MOVIE DETAIL (Movie Hub / Elvis-Inspired Layout)
+         ========================================================= -->
+    <section class="view" id="view-detail" aria-label="Movie Details">
+      <div class="detail-stage">
+        <div class="detail-bg" id="detailBg"></div>
+        <div class="detail-vignette"></div>
+
+        <div class="container detail-container">
+          <button type="button" class="back-btn" id="detailBackBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+            Back to Discover
+          </button>
+
+          <div class="detail-grid">
+            <!-- Left Column: Info -->
+            <div class="detail-info">
+              <p class="detail-director" id="detailDirector">a Julian Vance film</p>
+              <h1 class="detail-title" id="detailTitle">VELVET CROWN</h1>
+
+              <div class="detail-meta">
+                <span class="imdb-badge">IMDb</span>
+                <strong id="detailRating">8.1</strong>
+                <span class="meta-sep">|</span>
+                <span id="detailRuntime">2h 28m</span>
+                <span class="meta-sep">|</span>
+                <span id="detailYear">2025</span>
+                <span class="meta-sep">|</span>
+                <span id="detailGenres">Biography &nbsp; Drama &nbsp; Music</span>
+              </div>
+
+              <div class="detail-cast-block">
+                <h3>Top cast</h3>
+                <p id="detailCast"></p>
+              </div>
+
+              <blockquote class="detail-synopsis" id="detailSynopsis"></blockquote>
+
+              <div class="detail-quick-actions">
+                <button type="button" class="btn-outline" id="detailWatchlistBtn">+ Add to Watchlist</button>
+                <button type="button" class="btn-ghost" id="detailShareBtn">Copy Link</button>
+              </div>
+            </div>
+
+            <!-- Right Column: Poster Card + Play Now -->
+            <div class="detail-media">
+              <div class="detail-poster-card">
+                <img id="detailPoster" src="" alt="Movie poster" />
+              </div>
+              <button type="button" class="btn-crimson btn-play-now" id="detailPlayBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"></polygon>
+                </svg>
+                Play Now
+              </button>
+            </div>
+          </div>
+
+          <!-- More Scenes Carousel -->
+          <div class="scenes-section">
+            <div class="scenes-header">
+              <h3>More scenes</h3>
+              <div class="carousel-arrows">
+                <button type="button" class="arrow-btn" id="scenesPrevBtn" aria-label="Previous scenes">&lsaquo;</button>
+                <button type="button" class="arrow-btn" id="scenesNextBtn" aria-label="Next scenes">&rsaquo;</button>
+              </div>
+            </div>
+            <div class="scenes-track" id="scenesTrack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: WATCHLIST
+         ========================================================= -->
+    <section class="view" id="view-watchlist" aria-label="My Watchlist">
+      <div class="container discover-wrap">
+        <div class="discover-header">
+          <h2>My Watchlist</h2>
+          <span class="result-count" id="watchlistCount">0 saved</span>
+        </div>
+
+        <div class="poster-grid" id="watchlistGrid"></div>
+
+        <div class="empty-state hidden" id="watchlistEmpty">
+          <p>Your watchlist is empty. Save movies from Featured or Discover to watch later.</p>
+          <button type="button" class="btn-crimson" id="browseFromWatchlistBtn">Browse Movies</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       TRAILER / PLAYER MODAL
+       ========================================================= -->
+  <div class="modal-overlay hidden" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
+    <div class="modal-card player-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="playerModalTitle">Now Playing</h3>
+          <span class="modal-sub" id="playerModalMeta">Official Trailer &bull; 4K HDR</span>
+        </div>
+        <button type="button" class="modal-close" id="closePlayerBtn" aria-label="Close player">&times;</button>
+      </div>
+
+      <div class="player-viewport">
+        <img id="playerPosterBg" src="" alt="Video preview frame" />
+        <div class="player-overlay">
+          <button type="button" class="big-play-btn" id="playerPlayToggle" aria-label="Play or pause">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28" id="playerPlayIcon">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+          </button>
+          <div class="player-caption" id="playerCaption">Preview Mode — Connect your MP4 or YouTube embed in script.js</div>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button type="button" class="ctrl-btn" id="playerMiniPlay">Pause</button>
+        <input type="range" id="playerSeek" min="0" max="100" value="0" aria-label="Playback progress" />
+        <span class="player-time" id="playerTime">0:00 / 2:15</span>
+        <select id="playerQuality" aria-label="Video quality">
+          <option value="4K HDR">4K HDR</option>
+          <option value="1080p HD" selected>1080p HD</option>
+          <option value="720p">720p</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE LIGHTBOX MODAL
+       ========================================================= -->
+  <div class="modal-overlay hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Scene preview">
+    <div class="modal-card lightbox-card">
+      <button type="button" class="modal-close lightbox-close" id="closeLightboxBtn" aria-label="Close scene">&times;</button>
+      <img id="lightboxImg" src="" alt="Movie scene" />
+      <div class="lightbox-footer">
+        <span id="lightboxCaption">Scene Still</span>
+        <div class="carousel-arrows">
+          <button type="button" class="arrow-btn" id="lightboxPrevBtn" aria-label="Previous scene">&lsaquo;</button>
+          <button type="button" class="arrow-btn" id="lightboxNextBtn" aria-label="Next scene">&rsaquo;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LOGIN MODAL
+       ========================================================= -->
+  <div class="modal-overlay hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card login-card">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">Sign in to CineHub</h3>
+        <button type="button" class="modal-close" id="closeLoginBtn" aria-label="Close login">&times;</button>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label for="loginUsername">Display Name</label>
+        <input type="text" id="loginUsername" placeholder="e.g. Alex" required />
+
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required />
+
+        <button type="submit" class="btn-crimson btn-full">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
